@@ -4,12 +4,11 @@ set -euo pipefail
 here=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
 voice=${VIKY_VOICE:-$here/../..}
 engine=${VIKY_ENGINE:-$voice/../viky-engine}
-output=${VIKY_STUDIO_OUTPUT:-$here/build}
-bundle_id=com.mikeben.viky-widget-studio
-app_name="Viky Widget Studio.app"
+mode=open
+if [[ ${1:-} == --check-only ]]; then mode=check; fi
 
 fail() {
-  printf 'build.sh: %s\n' "$1" >&2
+  printf 'run.sh: %s\n' "$1" >&2
   exit 1
 }
 
@@ -17,15 +16,6 @@ fail() {
 [[ -d $engine/Sources/VikyEngineCore ]] || fail "no Viky Engine sources in '$engine'. Set VIKY_ENGINE to the viky-engine folder."
 voice=$(cd "$voice" && pwd)
 engine=$(cd "$engine" && pwd)
-mkdir -p "$output"
-output=$(cd "$output" && pwd)
-app="$output/$app_name"
-
-if [[ -e $app || -L $app ]]; then
-  [[ -d $app && ! -L $app ]] || fail "'$app' is not an app folder, so it was left alone."
-  found=$(plutil -extract CFBundleIdentifier raw "$app/Contents/Info.plist" 2>/dev/null || true)
-  [[ $found == "$bundle_id" ]] || fail "'$app' belongs to '${found:-unknown}', so it was left alone."
-fi
 
 work=$(mktemp -d "${TMPDIR:-/tmp}/viky-widget-studio.XXXXXX")
 trap 'rm -rf "$work"' EXIT
@@ -71,26 +61,15 @@ cd "$work"
 compile -package-name viky-engine -module-name VikyEngineCore -emit-module -emit-library -static \
   "${core[@]}" -o libVikyEngineCore.a
 compile -module-name VikyWidgetStudio -I "$work" -L "$work" -lVikyEngineCore \
+  -Xlinker -sectcreate -Xlinker __TEXT -Xlinker __info_plist -Xlinker "$here/Info.plist" \
   "${renderers[@]}" "${studio[@]}" -o VikyWidgetStudio
 
 snapshots=${VIKY_SNAPSHOTS:-$work/snapshots}
 ./VikyWidgetStudio --check "$snapshots"
 
-mkdir AppIcon.iconset
-for size in 16 32 128 256 512; do
-  sips -z "$size" "$size" "$snapshots/icon.png" --out "AppIcon.iconset/icon_${size}x${size}.png" >/dev/null
-  double=$((size * 2))
-  sips -z "$double" "$double" "$snapshots/icon.png" --out "AppIcon.iconset/icon_${size}x${size}@2x.png" >/dev/null
-done
+if [[ $mode == check ]]; then
+  exit 0
+fi
 
-bundle="$work/$app_name"
-mkdir -p "$bundle/Contents/MacOS" "$bundle/Contents/Resources"
-cp "$here/Info.plist" "$bundle/Contents/Info.plist"
-cp VikyWidgetStudio "$bundle/Contents/MacOS/"
-iconutil -c icns AppIcon.iconset -o "$bundle/Contents/Resources/AppIcon.icns"
-codesign --force --sign - --options runtime --entitlements "$here/Studio.entitlements" "$bundle" 2>/dev/null
-codesign --verify --strict "$bundle"
-
-rm -rf "$app"
-mv "$bundle" "$app"
-printf 'Built %s\n' "$app"
+printf 'Opening Viky Widget Studio. Quit it to remove the temporary build.\n'
+./VikyWidgetStudio

@@ -61,13 +61,13 @@ it as an idle microphone notice.
 
 ## Viky Widget Studio
 
-Open Viky Widget Studio to try the widget independently of your recordings. Choose a style with
+Run `make studio` to try the widget independently of your recordings. Choose a style with
 1–5, press C to compare, and use the arrow keys to step through states. Actual size leaves
 comparison and shows the selected style at desktop size. Float on desktop opens a movable preview.
 
 The demo starts with a sample voice. Microphone uses live levels for motion and discards the
 audio. Stop microphone or close Studio to release the input. Transcripts, meetings, approvals
-and errors are simulated. The [studio build](../../Tools/WidgetStudio/build.sh) compiles the
+and errors are simulated. The [studio runner](../../Tools/WidgetStudio/run.sh) compiles the
 same renderers and card views as Viky Voice and checks them with synthetic input.
 
 ## Where it lives

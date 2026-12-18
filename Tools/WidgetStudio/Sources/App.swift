@@ -44,6 +44,8 @@ final class StudioDelegate: NSObject, NSApplicationDelegate {
     private var desk: DeskWidget?
 
     func applicationDidFinishLaunching(_ notification: Notification) {
+        NSApp.setActivationPolicy(.regular)
+        NSApp.activate()
         NotificationCenter.default.addObserver(
             self, selector: #selector(windowWillClose(_:)), name: NSWindow.willCloseNotification, object: nil)
         observeRecurring(owner: self) { owner in

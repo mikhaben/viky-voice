@@ -48,11 +48,11 @@ cd viky-voice
 ```sh
 make run     # debug build, runs in the foreground from the terminal
 make app     # release build.sh pipeline: assembles Viky-voice.app, codesigns
-make studio  # build and check Viky Widget Studio with the same Metal renderers
+make studio  # build, check and open Viky Widget Studio from a temporary folder
 make check   # tests, lint and static configuration
 ```
 
-Open `build/Viky Widget Studio.app` to try the five styles with sample audio or microphone levels.
+Quitting Studio removes its temporary build; nothing is installed.
 See [build, signing and release](docs/build-and-release.md) for signing identities and DMG notarization.
 
 ## First run

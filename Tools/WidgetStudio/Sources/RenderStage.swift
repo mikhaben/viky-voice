@@ -113,27 +113,6 @@ struct ContactSheet {
     func save(to file: URL) throws { try context?.makeImage()?.savePNG(to: file) }
 }
 
-@MainActor
-enum IconArt {
-    private static let side: CGFloat = 1024
-    private static let plate: CGFloat = 824
-
-    static func save(to file: URL) async throws {
-        let stage = try await RenderStage(style: .ember, scale: 16)
-        let ember = try stage.play(.recording, decibels: -16, seconds: 1.4).image
-        let context = ContactSheet.canvas(CGSize(width: side, height: side))
-        let inset = (side - plate) / 2
-        let shape = RoundedRectangle(cornerRadius: 186, style: .continuous)
-            .path(in: CGRect(x: inset, y: inset, width: plate, height: plate)).cgPath
-        context?.addPath(shape)
-        context?.setFillColor(EmberCaptionView.surfaceColor.cgColor)
-        context?.fillPath()
-        let width = CGFloat(ember.width)
-        context?.draw(ember, in: CGRect(x: (side - width) / 2, y: (side - width) / 2, width: width, height: width))
-        try context?.makeImage()?.savePNG(to: file)
-    }
-}
-
 extension CGImage {
     fileprivate func savePNG(to file: URL) throws {
         guard let data = NSBitmapImageRep(cgImage: self).representation(using: .png, properties: [:]) else {

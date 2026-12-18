@@ -19,7 +19,7 @@ visible. Preserve the user's choices when models, windows or settings change.
   before running a focused test, enabling model fixtures or mounting a view. Install SwiftLint 0.65
   and ShellCheck for the local gate. The baselines cover existing comments, file lengths,
   preference access, scheduler waits and test windows.
-- Run `heavy -- make studio` to build and check the standalone preview in `build/Viky Widget Studio.app`.
+- Run `heavy -- make studio-check` to build Viky Widget Studio in a temporary folder and check its renders; set `VIKY_SNAPSHOTS` to a folder to keep the images. `make studio` opens the preview and deletes the build when it quits.
 - Read the [feature map](docs/features/README.md) to find owners, entry points and behavior proofs.
   Read [build and release notes](docs/build-and-release.md) before signing, packaging or changing the
   update feed.

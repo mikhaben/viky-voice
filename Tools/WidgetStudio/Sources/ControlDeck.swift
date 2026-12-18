@@ -106,7 +106,7 @@ private struct VoiceBar: View {
 
     private var problem: String? {
         switch model.voice.microphone {
-        case .denied: "Allow Viky Widget Studio in System Settings > Privacy & Security > Microphone."
+        case .denied: "Allow the terminal that ran make studio in System Settings > Privacy & Security > Microphone."
         case .failed(let reason): reason
         case .off, .starting, .live: nil
         }

@@ -26,7 +26,6 @@ enum StudioCheck {
             checkChooser(&report)
             checkPresses(&report)
             await checkMicrophone(&report)
-            try await IconArt.save(to: folder.appending(path: "icon.png"))
         } catch {
             report.expect(false, "check stopped: \(error)")
         }

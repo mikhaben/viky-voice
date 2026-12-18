@@ -1,7 +1,7 @@
 # Viky-voice — dev entry points. `make <target>` from the project root.
 # build.sh stays as the full release/bundle pipeline; this is the thin dev layer.
 
-.PHONY: bridge build run test check check-static check-format check-swift check-swift-imports check-swift-lint test-swift-imports app studio dmg install release clean
+.PHONY: bridge build run test check check-static check-format check-swift check-swift-imports check-swift-lint test-swift-imports app studio studio-check dmg install release clean
 
 BRIDGE_SCRIPT := ../viky-engine/scripts/build-rust-bridge.sh
 
@@ -57,7 +57,10 @@ app:
 	./build.sh
 
 studio:
-	VIKY_STUDIO_OUTPUT="$(CURDIR)/build" ./Tools/WidgetStudio/build.sh
+	./Tools/WidgetStudio/run.sh
+
+studio-check:
+	./Tools/WidgetStudio/run.sh --check-only
 
 # Distributable drag-to-install DMG (builds the .app first). Signing/notarization from .env.
 dmg: app
