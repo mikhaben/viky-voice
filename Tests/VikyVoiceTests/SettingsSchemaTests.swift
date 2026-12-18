@@ -1,9 +1,28 @@
+import Foundation
 import Testing
 
 @testable import VikyVoice
 
 @Suite("Persisted settings schema")
 struct SettingsSchemaTests {
+    @Test("launch cleanup drops the retired licensing data and keeps live settings")
+    func retiredLicensingDefaultsAreRemoved() throws {
+        let suite = "SettingsSchemaTests.\(UUID().uuidString)"
+        let defaults = try #require(UserDefaults(suiteName: suite))
+        defer { defaults.removePersistentDomain(forName: suite) }
+        defaults.set(Date(), forKey: "licenseTrialStart")
+        defaults.set("VIKY-3F8A-1B2C-9D0E-4T9K", forKey: "licenseKey")
+        defaults.set("lapsed", forKey: "licenseDebugPhase")
+        defaults.set(true, forKey: SettingsKeys.copyToClipboard)
+
+        RetiredDefaults.remove(from: defaults)
+
+        #expect(defaults.object(forKey: "licenseTrialStart") == nil)
+        #expect(defaults.object(forKey: "licenseKey") == nil)
+        #expect(defaults.object(forKey: "licenseDebugPhase") == nil)
+        #expect(defaults.bool(forKey: SettingsKeys.copyToClipboard))
+    }
+
     @Test("STT provider raw values stay stable")
     func sttProviderRawValues() {
         #expect(

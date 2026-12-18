@@ -773,7 +773,7 @@ enum BrandAssets {
     /// pixels inside its point frame — live GPU minification of one big bitmap aliases badly.
     /// 30 pt — the settings sidebar account card.
     static let sidebarIcon: NSImage = sizedIcon("icon-inapp-60")
-    /// 58 pt — the About & License identity strip.
+    /// 58 pt — the About identity strip.
     static let aboutIcon: NSImage = sizedIcon("icon-inapp-116")
 
     /// SPM's generated `Bundle.module` resolves the resource bundle beside the executable — for a

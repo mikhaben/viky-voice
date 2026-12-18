@@ -3,7 +3,7 @@
 # of one big bitmap aliases (bilinear, no mipmaps); pre-scaling with Lanczos and drawing 1:1 at
 # device pixels is what keeps the mark crisp. Sizes are @2x for their SwiftUI point frames:
 #   60px → the settings sidebar account card (30 pt)
-#   116px → the About & License identity strip (58 pt)
+#   116px → the About identity strip (58 pt)
 # Rerun after changing assets/icon-inapp.png.
 set -euo pipefail
 cd "$(dirname "$0")/.."

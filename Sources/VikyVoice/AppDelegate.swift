@@ -33,6 +33,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         // dev build unregisters instead of registering) and the user can remove the item in System
         // Settings without telling us — so read the truth back before anything renders it.
         LoginItem.reconcileAtLaunch()
+        RetiredDefaults.remove(from: SettingsPreferences.defaults)
         let bundle = Bundle.main
         let version = AppVersion.current
         let build = bundle.object(forInfoDictionaryKey: "CFBundleVersion") as? String ?? "unknown"
@@ -94,9 +95,6 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         memoryPressureMonitor.start()
         self.memoryPressureMonitor = memoryPressureMonitor
         if configuresLiveSurfaces { MCPServerController.shared.configure(appState: appState) }
-        // Touch the license manager at launch so the trial-start date is stamped on first RUN,
-        // not first Settings open — otherwise a user who never opens the window never starts it.
-        LicenseManager.shared.refresh()
         UpdateChecker.shared.start()
         #if DEBUG
             if let fixture = uiFixture {

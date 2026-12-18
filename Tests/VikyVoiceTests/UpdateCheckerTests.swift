@@ -104,4 +104,20 @@ struct UpdateCheckerTests {
             #expect(checker.updateAvailable == true)  // same re-assertion on session-finished
         }
     #endif
+
+    @Test("the About tile status follows the checker's update state")
+    func aboutTileStatusFollowsChecker() throws {
+        let suite = "UpdateCheckerTests.\(UUID().uuidString)"
+        let defaults = try #require(UserDefaults(suiteName: suite))
+        defer { defaults.removePersistentDomain(forName: suite) }
+
+        let checker = UpdateChecker(defaults: defaults)
+        #expect(UpdateStatus(updateAvailable: checker.updateAvailable).label == "Up to date")
+
+        checker.noteUpdateFound()
+        #expect(UpdateStatus(updateAvailable: checker.updateAvailable).label == "Update available")
+
+        checker.noteSessionFinished()
+        #expect(UpdateStatus(updateAvailable: checker.updateAvailable) == .upToDate)
+    }
 }

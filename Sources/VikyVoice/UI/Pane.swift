@@ -30,7 +30,7 @@ enum Pane: String, Identifiable, Hashable, CaseIterable {
         case .apiKeys: "API Keys"
         case .mcp: "MCP Server"
         case .shortcuts: "Shortcuts"
-        case .about: "About & License"
+        case .about: "About"
         }
     }
 

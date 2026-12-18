@@ -10,7 +10,6 @@ struct MainWindowView: View {
     let appState: AppState
     @State private var selection: Pane = .recordings
     private let permissions = PermissionsMonitor.shared
-    private let license = LicenseManager.shared
     private let updates = UpdateChecker.shared
 
     init(appState: AppState) {
@@ -45,14 +44,8 @@ struct MainWindowView: View {
         }
         .frame(minWidth: 720, minHeight: 610)
         .glassChrome()
-        // The license phase is time-derived: re-resolve when the window appears and hourly while
-        // it stays open, so a trial can tick down (or lapse) without relaunching the app.
         .task {
             if let pane = WindowManager.shared.consumeRequestedPane() { selection = pane }
-            while !Task.isCancelled {
-                license.refresh()
-                try? await Task.sleep(for: .seconds(3600))
-            }
         }
         // Covers a deep-link request while the window is already open — `.task` only fires once
         // per appearance, so a second "Fix in Settings" click needs its own hook.
@@ -61,17 +54,9 @@ struct MainWindowView: View {
         }
     }
 
-    // A pending update surfaces beside the close button on every pane. It glows only when the
-    // one-glow budget lands here (an active license with an update); otherwise it's a neutral chip so
-    // a trial's Unlock CTA keeps the glow. Either way it opens the About pane, where the install
-    // controls live.
     @ViewBuilder private var updateReadyChip: some View {
         if updates.updateAvailable {
-            if GlowTarget.resolve(phase: license.phase, updateAvailable: true) == .header {
-                GlowButton("Update Ready", systemImage: "arrow.down.circle") { selection = .about }
-            } else {
-                GlassButton("Update Ready", systemImage: "arrow.down.circle") { selection = .about }
-            }
+            GlowButton("Update Ready", systemImage: "arrow.down.circle") { selection = .about }
         }
     }
 
@@ -139,11 +124,9 @@ struct MainWindowView: View {
             }
     }
 
-    // The account-style card that replaces the Quit button (quitting lives in the menu-bar dropdown /
-    // ⌘Q): app icon + name + a license chip coloured by phase. The whole tile opens the About pane and
-    // shows as selected while it's open. No update dot — the header's Update Ready chip owns that.
     private var footerAccountCard: some View {
         let selected = selection == .about
+        let status = UpdateStatus(updateAvailable: updates.updateAvailable)
         return Button {
             selection = .about
         } label: {
@@ -158,10 +141,10 @@ struct MainWindowView: View {
                         .font(.system(size: 12, weight: .semibold))
                         .foregroundStyle(Color.csTitle)
                     HStack(spacing: 6) {
-                        Circle().fill(license.phase.tint).frame(width: 7, height: 7)
-                        Text(license.phase.chipLabel)
+                        Circle().fill(status.tint).frame(width: 7, height: 7)
+                        Text(status.label)
                             .font(.system(size: 10.5, weight: .medium))
-                            .foregroundStyle(license.phase.tint)
+                            .foregroundStyle(status.tint)
                     }
                 }
                 Spacer(minLength: 0)
@@ -210,7 +193,7 @@ struct MainWindowView: View {
                 case .apiKeys: APIKeysSettingsView()
                 case .mcp: MCPSettingsView()
                 case .shortcuts: ShortcutsSettingsView()
-                case .about: AboutLicenseView()
+                case .about: AboutView()
                 }
             }
             .padding(.top, 15)

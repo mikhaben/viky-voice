@@ -12,6 +12,14 @@ enum SettingsPreferences {
     }
 }
 
+enum RetiredDefaults {
+    static let licensingKeys = ["licenseTrialStart", "licenseKey", "licenseDebugPhase"]
+
+    static func remove(from defaults: UserDefaults) {
+        for key in licensingKeys { defaults.removeObject(forKey: key) }
+    }
+}
+
 /// UserDefaults keys shared between `AppState` (reads settings to drive the pipeline),
 /// the settings panes (write them via `@AppStorage` bindings), and the MCP settings tools.
 enum SettingsKeys {
