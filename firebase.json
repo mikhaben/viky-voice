@@ -1,0 +1,10 @@
+{
+  "hosting": {
+    "site": "viky-voice-updates",
+    "public": "site",
+    "headers": [
+      { "source": "/appcast.xml",
+        "headers": [ { "key": "Cache-Control", "value": "public, max-age=300" } ] }
+    ]
+  }
+}

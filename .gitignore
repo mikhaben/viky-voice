@@ -1,0 +1,15 @@
+.build/
+build/
+.env
+.DS_Store
+.swiftpm/
+releases/
+.firebase/
+
+# Maintainer documents kept outside the public repository
+/TODO.md
+/docs/plans
+/docs/specs
+/docs/research
+/docs/design
+/docs/mcp-server-plan.md

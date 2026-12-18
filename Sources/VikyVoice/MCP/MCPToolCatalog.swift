@@ -1,0 +1,44 @@
+import Foundation
+import MCP
+
+/// Builds the production MCP tool table (Part 3). Each tool captures the app state weakly and,
+/// where destructive, the approval gate; the group/tier machinery lives in `MCPToolRegistry`.
+/// Deliberately holds no reference to the token store or any secret — `get_settings` serializes a
+/// fixed non-sensitive allowlist and every other tool is structurally incapable of reading a key.
+///
+/// The tool factories themselves live in `Tools/` alongside their group's helpers and DTOs
+/// (`VoiceTools`, `SettingsTools`, `TransformationTools`, `RecordingTools`, `SnippetTools`,
+/// `DictationTools`), with the
+/// cross-group plumbing in `Tools/ToolHelpers.swift` and the serialized wire types in `Tools/ToolDTOs.swift`.
+/// This file keeps only the type and the assembly table below.
+enum MCPToolCatalog {
+    @MainActor
+    static func tools(
+        appState: AppState?,
+        defaults: UserDefaults = .standard,
+        router: DictationRouter = .shared
+    ) -> [MCPTool] {
+        let dictationRouter = appState?.dictationRouter ?? router
+        return [
+            speakTool(defaults: defaults, speech: { [weak appState] in appState?.speech }),
+            getSettingsTool(appState: appState),
+            setTranscriptionTool(appState: appState, defaults: defaults),
+            listTransformationsTool(appState: appState),
+            createTransformationTool(appState: appState),
+            setActiveTransformationTool(appState: appState),
+            updateTransformationTool(appState: appState),
+            deleteTransformationTool(appState: appState),
+            listRecordingsTool(appState: appState),
+            getRecordingTool(appState: appState),
+            retranscribeRecordingTool(appState: appState),
+            deleteRecordingsTool(appState: appState),
+            listSnippetsTool(appState: appState),
+            createSnippetTool(appState: appState),
+            updateSnippetTool(appState: appState),
+            deleteSnippetTool(appState: appState),
+            claimDictationTool(router: dictationRouter),
+            nextDictationTool(router: dictationRouter),
+            releaseDictationTool(router: dictationRouter),
+        ]
+    }
+}

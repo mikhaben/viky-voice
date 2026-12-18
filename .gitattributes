@@ -1,0 +1,9 @@
+/TODO.md export-ignore
+/docs/plans export-ignore
+/docs/specs export-ignore
+/docs/research export-ignore
+/docs/design export-ignore
+/docs/mcp-server-plan.md export-ignore
+.env export-ignore
+.env.* export-ignore
+.env.example -export-ignore
