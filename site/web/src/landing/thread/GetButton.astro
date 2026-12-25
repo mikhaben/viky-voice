@@ -1,4 +1,5 @@
 ---
+import Logo from "../../components/Logo.astro";
 import { COFFEE_URL, DOWNLOAD_URL } from "../../product";
 ---
 
@@ -9,7 +10,7 @@ import { COFFEE_URL, DOWNLOAD_URL } from "../../product";
     <span class="working">Downloading…</span>
   </a>
   <a class="btn get support" href={COFFEE_URL} aria-label="Support Viky on Buy Me a Coffee">
-    <canvas data-orb="idle" aria-hidden="true"></canvas>
+    <Logo name="buymeacoffee" />
     Support
   </a>
 </div>
@@ -29,6 +30,13 @@ import { COFFEE_URL, DOWNLOAD_URL } from "../../product";
     --edge: #ffcf3f;
     color: #ffe9a3;
     background: color-mix(in srgb, #ffcf3f 14%, var(--control));
+  }
+  .support :global(.logo-mark) {
+    width: 56px;
+    height: 38px;
+  }
+  :global([data-mode="dark"]) .support :global([fill="#0D0C22"]) {
+    fill: currentColor;
   }
   @media (hover: hover) {
     .btn.get.support:hover {
@@ -52,6 +60,12 @@ import { COFFEE_URL, DOWNLOAD_URL } from "../../product";
   @media (max-width: 480px) {
     .actions {
       width: 100%;
+    }
+  }
+  @media (max-width: 380px) {
+    .support :global(.logo-mark) {
+      width: 48px;
+      height: 34px;
     }
   }
 </style>

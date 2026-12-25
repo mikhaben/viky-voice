@@ -34,14 +34,9 @@ const THREAD_INKS: Partial<Record<Look["style"], Record<Look["mode"], Ink>>> = {
     dark: { deep: "#8a1f45", body: "#f0688c", pale: "#ffc9d2" },
   },
 };
-const SUPPORT_INKS: Record<Look["mode"], Ink> = {
-  light: { deep: "#b86a00", body: "#ffc21a", pale: "#fff0a8" },
-  dark: { deep: "#c47a08", body: "#ffd040", pale: "#fff6c9" },
-};
-function threadInks(canvas: HTMLCanvasElement): InkSet {
+function threadInks(): InkSet {
   const look = currentLook();
   const inks = lookInks(look);
-  if (canvas.closest(".support")) return { ...inks, idle: SUPPORT_INKS[look.mode] };
   return { ...inks, recording: THREAD_INKS[look.style]?.[look.mode] ?? inks.recording };
 }
 

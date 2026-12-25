@@ -9,7 +9,6 @@ interface Orb {
   pace: Pace;
   fluid: Fluid;
   pose: Pose;
-  ink: InkSet;
   clock: number;
   visible: boolean;
   stale: boolean;
@@ -66,9 +65,10 @@ function createPainter(canvas: HTMLCanvasElement): Painter | null {
   };
 }
 
-export function startOrbs(inks: (canvas: HTMLCanvasElement) => InkSet) {
+export function startOrbs(inks: () => InkSet) {
   const still = reducedMotion();
   const orbs = new Map<HTMLCanvasElement, Orb>();
+  let ink = inks();
   const canvases = [...document.querySelectorAll<HTMLCanvasElement>("canvas[data-orb]")];
   const painters = canvases.map(createPainter);
 
@@ -91,7 +91,6 @@ export function startOrbs(inks: (canvas: HTMLCanvasElement) => InkSet) {
         canvas,
         paint,
         pose,
-        ink: inks(canvas),
         pace: new Pace(still),
         fluid: new Fluid(still),
         clock: Math.random() * 5,
@@ -109,7 +108,7 @@ export function startOrbs(inks: (canvas: HTMLCanvasElement) => InkSet) {
         orb.clock += elapsed;
         orb.stale = false;
         orb.fluid.advance(
-          orb.pace.frame(elapsed, orb.pose, still ? STILL_LEVEL : speechLevel(orb.clock), orb.ink[orb.pose]),
+          orb.pace.frame(elapsed, orb.pose, still ? STILL_LEVEL : speechLevel(orb.clock), ink[orb.pose]),
         );
         orb.paint(orb.pace, orb.fluid);
       }
@@ -124,7 +123,8 @@ export function startOrbs(inks: (canvas: HTMLCanvasElement) => InkSet) {
       if (orb && orb.pose !== pose) Object.assign(orb, { pose, stale: true });
     },
     recolor() {
-      for (const orb of orbs.values()) Object.assign(orb, { ink: inks(orb.canvas), stale: true });
+      ink = inks();
+      for (const orb of orbs.values()) orb.stale = true;
     },
   };
 }
