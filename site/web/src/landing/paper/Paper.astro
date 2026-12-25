@@ -1,0 +1,262 @@
+---
+import { Image } from "astro:assets";
+import appIcon from "../../assets/icon.webp";
+import AgentPlugs from "../../components/AgentPlugs.astro";
+import ApprovalCard from "../../components/ApprovalCard.astro";
+import Brand from "../../components/Brand.astro";
+import CloudProviders from "../../components/CloudProviders.astro";
+import DownloadDialog from "../../components/DownloadDialog.astro";
+import Icon from "../../components/Icon.astro";
+import LocalModels from "../../components/LocalModels.astro";
+import Logo from "../../components/Logo.astro";
+import LookPicker from "../../components/LookPicker.astro";
+import McpAddress from "../../components/McpAddress.astro";
+import { AGENTS, COFFEE_URL, DOWNLOAD_URL, SOURCE_URL } from "../../product";
+import "./paper.css";
+
+const scenes = [
+  { id: "mail", icon: "mail", label: "Email" },
+  { id: "agent", icon: "terminal", label: "Coding agent" },
+  { id: "chat", icon: "message-circle", label: "Message" },
+  { id: "translate", icon: "globe", label: "Another language" },
+];
+const rewrites = [
+  { id: "plain", label: "Just clean" },
+  { id: "email", label: "Email" },
+  { id: "spanish", label: "Spanish" },
+  { id: "task", label: "To-do" },
+];
+const call = [
+  { who: "You", at: "0:00", say: "Morning. Two things today: the launch date and the new page." },
+  { who: "Nina", at: "0:07", say: "The page is ready. I only need the final screenshots." },
+  { who: "Omar", at: "0:15", say: "You’ll have them by Wednesday. Can we launch on the ninth, then?" },
+  { who: "You", at: "0:22", say: "The ninth works. Nina, please tell support." },
+];
+---
+
+<main>
+  <div class="stage">
+    <header class="bar"><Brand href="#" /><LookPicker /></header>
+    <div class="hero">
+      <h1>Press a key.<br />Speak.<br />It’s typed.</h1>
+      <div class="pitch">
+        <p>
+          Viky types what you say into any Mac app. It adds the commas and drops the ums. It runs on your Mac, so it
+          works on a plane too.
+        </p>
+        <a class="btn" href={DOWNLOAD_URL} data-download><span data-label>Download for Mac</span></a>
+        <small>Free and open source</small>
+        <AgentPlugs />
+      </div>
+    </div>
+  </div>
+
+  <section class="try" aria-label="Try it">
+    <div class="win">
+      <div class="strip">
+        <div class="lights" aria-hidden="true"><i></i><i></i><i></i></div>
+        <div class="tabs" role="group" aria-label="Where you are typing">
+          {
+            scenes.map(({ id, icon, label }) => (
+              <button type="button" data-scene={id} aria-pressed="false" aria-label={label}>
+                <Icon name={icon} />
+                <span>{label}</span>
+              </button>
+            ))
+          }
+        </div>
+      </div>
+      <div class="head" data-for="mail">
+        <div>To <b>Nina Park</b></div>
+        <div>Subject <b>Contract</b></div>
+      </div>
+      <div class="head" data-for="agent" hidden><div>Claude Code</div></div>
+      <div class="head" data-for="chat" hidden>
+        <div class="bubble">Are you close? They’re asking about the table.</div>
+      </div>
+      <div class="head" data-for="translate" hidden>
+        <div>To <b>Launch team</b></div>
+        <div>Subject <b>Mockups</b></div>
+      </div>
+      <div class="body"><span id="typed"></span><i class="caret"></i></div>
+    </div>
+    <div class="talk">
+      <p class="said" id="said"></p>
+      <button class="hold" id="hold" type="button">
+        <span class="pod"><canvas data-orb="idle" aria-hidden="true"></canvas></span>
+        <span class="cap">Hold to talk</span>
+      </button>
+    </div>
+  </section>
+
+  <section class="agents" id="agents">
+    <div class="top">
+      <h2>Plug Viky into any agent.</h2>
+      <div class="text">
+        <p>
+          Viky has an MCP server built in. Paste this address into your agent and it can listen to you, read your
+          meetings and answer out loud.
+        </p>
+        <McpAddress />
+      </div>
+    </div>
+    <div class="board">
+      <div class="agent-picks" role="group" aria-label="Agent">
+        {
+          AGENTS.map(({ name, logo }) => (
+            <button type="button" data-agent={name} aria-pressed="false">
+              <i class="tile">
+                <Logo name={logo} />
+              </i>
+              <span>{name}</span>
+            </button>
+          ))
+        }
+      </div>
+      <ApprovalCard />
+    </div>
+    <dl>
+      <div>
+        <dt>It hears you</dt>
+        <dd>Your words go straight to the agent. You don’t have to find its window first.</dd>
+      </div>
+      <div>
+        <dt>It reads your meetings</dt>
+        <dd>Ask what was decided on Tuesday. It can follow a call while it is still running.</dd>
+      </div>
+      <div>
+        <dt>It talks back</dt>
+        <dd>Answers are read aloud in a voice you pick, while you look at something else.</dd>
+      </div>
+      <div>
+        <dt>You hold the switches</dt>
+        <dd>
+          Every group of tools is off until you turn it on. Taking your dictation or deleting anything asks first.
+        </dd>
+      </div>
+    </dl>
+  </section>
+
+  <section class="ways">
+    <h2>Say it once. Get it the way you need it.</h2>
+    <div class="fold">
+      <blockquote>“so um tell Nina the mockups are ready and uh we show them Thursday at ten”</blockquote>
+      <div class="picks" role="group" aria-label="Rewrite">
+        {
+          rewrites.map(({ id, label }) => (
+            <button type="button" data-way={id} aria-pressed="false">
+              {label}
+            </button>
+          ))
+        }
+      </div>
+      <p class="result" id="result" aria-live="polite"></p>
+    </div>
+    <p class="aside">
+      These are presets. Change them, or write your own in plain words: “make it shorter”, “sound less angry”.
+    </p>
+  </section>
+
+  <section class="meet" id="meetings">
+    <div class="text">
+      <h2>Meetings write themselves down.</h2>
+      <p>
+        Viky listens to your microphone and your Mac’s sound. Nothing joins the call, so nobody has to admit a bot.
+      </p>
+      <p>You get who said what, a short summary and the to-dos. In the app, click a line to hear it again.</p>
+    </div>
+    <div class="win review">
+      <aside>
+        <h3>Summary</h3>
+        <p>Launch date agreed. The new page only needs screenshots.</p>
+        <h4>Decisions</h4>
+        <p>Launch on the 9th.</p>
+        <h4>To do</h4>
+        <p>Omar sends the screenshots by Wednesday.</p>
+        <p>Nina tells support.</p>
+      </aside>
+      <ol>
+        {
+          call.map(({ who, at, say }) => (
+            <li>
+              <span>
+                <b>{who}</b>
+                <time>{at}</time>
+              </span>
+              {say}
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  <section class="priv" id="privacy">
+    <h2>Your voice never has to leave this Mac.</h2>
+    <dl>
+      <div>
+        <dt>It works offline</dt>
+        <dd>The speech model lives on your Mac and knows 25 languages. A larger one knows 99.</dd>
+      </div>
+      <div>
+        <dt>Nobody is counting</dt>
+        <dd>Viky has no analytics. Recordings and transcripts are files on your Mac.</dd>
+      </div>
+      <div>
+        <dt>Cloud only if you ask</dt>
+        <dd>Add your own key and pick any model below. The key stays in your Keychain.</dd>
+      </div>
+    </dl>
+    <div class="choice">
+      <div>
+        <h3>On this Mac</h3>
+        <LocalModels />
+      </div>
+      <div>
+        <h3>With your own key</h3>
+        <CloudProviders />
+      </div>
+    </div>
+  </section>
+
+  <section class="open" id="open-source">
+    <Image class="app-icon big" src={appIcon} width={380} height={380} densities={[1, 1.9]} alt="" />
+    <div class="offer">
+      <h2>It’s free.<br />So is the code.</h2>
+      <p>
+        The app has no account and collects nothing about you. The code is public under the GPL-3.0 license, so you can
+        check, change and share it.
+      </p>
+      <a class="btn" href={DOWNLOAD_URL} data-download><span data-label>Download for Mac</span></a>
+      <p class="links"><a href={SOURCE_URL}>See the source on GitHub</a><a href={COFFEE_URL}>Buy me a coffee</a></p>
+    </div>
+  </section>
+
+  <section class="faq">
+    <h2>Good to know</h2>
+    <div>
+      <details>
+        <summary>Which Macs does it run on?</summary>
+        <p>Any Mac with Apple silicon (M1 or newer) and macOS 15 or later.</p>
+      </details>
+      <details>
+        <summary>Which languages does it understand?</summary>
+        <p>
+          The built-in model covers 25 European languages, including English, Spanish, German, French, Polish and
+          Ukrainian. Download a Whisper model for 99, including Chinese, Japanese and Arabic.
+        </p>
+      </details>
+      <details>
+        <summary>Does it really work offline?</summary>
+        <p>
+          Yes, once the speech model is downloaded (about 480 MB). After that it only goes online for updates, new models
+          and the cloud providers you add.
+        </p>
+      </details>
+    </div>
+  </section>
+</main>
+<DownloadDialog />
+<script>
+  import "./paper";
+</script>

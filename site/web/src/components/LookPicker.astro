@@ -1,0 +1,33 @@
+---
+import { Image } from "astro:assets";
+import appIcon from "../assets/icon.webp";
+import Icon from "./Icon.astro";
+const styles = ["Lilac", "Herbarium", "Carbon", "Quince"];
+---
+
+<div class="look">
+  <button class="open-look" type="button" aria-expanded="false" aria-label="Change the colors" title="Change the colors"
+    ><i class="dot"></i></button
+  >
+  <div class="looks" hidden>
+    <div class="grid" role="group" aria-label="Colors">
+      {
+        styles.map((name) => (
+          <button
+            type="button"
+            aria-pressed="false"
+            data-look={name.toLowerCase()}
+            data-hue={`${name.toLowerCase()}-light`}
+          >
+            <Image class="app-icon" src={appIcon} width={50} height={50} densities={[1, 2, 3]} alt="" />
+            {name}
+          </button>
+        ))
+      }
+    </div>
+    <div class="lamps" role="group" aria-label="Light or dark">
+      <button type="button" aria-pressed="false" data-lamp="light"><Icon name="sun" />Light</button>
+      <button type="button" aria-pressed="false" data-lamp="dark"><Icon name="moon" />Dark</button>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss xmlns:sparkle="http://www.andymatuschak.org/xml-namespaces/sparkle" version="2.0">
+    <channel>
+        <title>Viky Voice</title>
+        <link>https://mikhaben.github.io/viky-voice-releases/</link>
+        <item>
+            <title>1.0.0</title>
+            <pubDate>Fri, 25 Dec 2026 22:46:00 +0100</pubDate>
+            <sparkle:fullReleaseNotesLink>https://github.com/mikhaben/viky-voice-releases/releases</sparkle:fullReleaseNotesLink>
+            <sparkle:version>915</sparkle:version>
+            <sparkle:shortVersionString>1.0.0</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>15.0</sparkle:minimumSystemVersion>
+            <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
+            <description><![CDATA[<h2>Viky Voice 1.0.0</h2>
+<p>The first public release.</p>
+<ul>
+  <li><strong>Dictation.</strong> Hold a shortcut, speak, and your words appear where your cursor is.</li>
+  <li><strong>Meetings.</strong> Record your microphone and the sound of your Mac, and get a transcript with speakers. Summaries are optional.</li>
+  <li><strong>Rewrites.</strong> Clean up or change your text with your own instructions.</li>
+  <li><strong>Reading aloud.</strong> Listen to text in the voice you choose.</li>
+  <li><strong>AI agents.</strong> Connect Claude Code, Codex and other agents over MCP.</li>
+  <li><strong>Private by default.</strong> Dictation and meetings start with speech models that run on your Mac.</li>
+</ul>
+<p>Viky is free and open source under the GPL-3.0 license. <a href="https://github.com/mikhaben/viky-voice">See the source on GitHub</a>.</p>
+<p>Needs a Mac with Apple silicon and macOS 15 or later.</p>
+]]></description>
+            <enclosure url="https://github.com/mikhaben/viky-voice-releases/releases/download/updates/Viky-voice-1.0.0.dmg" length="39466080" type="application/octet-stream" sparkle:edSignature="ThEWH6XzbaPS5rG60Q0f1WJ45LL61nuUtlwBM0K2R7F6Iun2wanNn7tt+MG/MoZWGIELDpg2UaCdse0kz8MjCw=="/>
+        </item>
+    </channel>
+</rss>

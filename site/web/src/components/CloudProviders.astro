@@ -1,0 +1,8 @@
+---
+import { CLOUD_PROVIDERS } from "../product";
+import Logo from "./Logo.astro";
+---
+
+<ul class="clouds">
+  {CLOUD_PROVIDERS.map(({ name, logo }) => <li><i class="tile"><Logo name={logo} /></i>{name}</li>)}
+</ul>

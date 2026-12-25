@@ -1,0 +1,74 @@
+only_rules: [custom_rules, file_length]
+
+file_length:
+  warning: 1000
+  error: 1000
+
+custom_rules:
+  no_comments:
+    excluded: '(^|/)Package\.swift$'
+    name: No source comments
+    regex: '(//|/[*])'
+    match_kinds: [comment, comment.mark, comment.url, doccomment, doccomment.field]
+    message: Express the reason in code, a test or the owning feature documentation.
+    severity: error
+  no_manifest_comments:
+    included: '(^|/)Package\.swift$'
+    name: No manifest comments
+    regex: '(?://(?! swift-tools-version: [0-9]+[.][0-9]+(?:[.][0-9]+)?$)|(?<!\A)//|/[*])'
+    match_kinds: [comment, comment.mark, comment.url, doccomment, doccomment.field]
+    message: Keep package rationale in the build documentation.
+    severity: error
+  settings_suite_defaults:
+    excluded: '(^|/)Tools/WidgetStudio/'
+    name: Settings suite defaults
+    regex: '\bUserDefaults\s*(\.\s*standard|=\s*\.standard)\b|\bdefaults\s*:\s*\.standard\b'
+    excluded_match_kinds: [comment, comment.mark, comment.url, doccomment, doccomment.field, string]
+    message: Use SettingsPreferences.defaults or an injected suite. UserDefaults.standard escapes the test's settings suite.
+    severity: error
+  test_suite_fallback:
+    included: '(^|/)Tests/'
+    name: Test settings fallback
+    regex: '\b(?:let|var)\s+(\w+)\s*=\s*UserDefaults(?=\s*\(\s*suiteName:[^\n]*\)\s+return\s+\1\s*\?\?\s*\.standard\b)'
+    excluded_match_kinds: [comment, comment.mark, comment.url, doccomment, doccomment.field, string]
+    message: Require the isolated UserDefaults suite instead of falling back to the real settings.
+    severity: error
+  fixed_yield_wait:
+    included: '(^|/)Tests/'
+    name: Fixed yield wait
+    regex: 'for\s+_\s+in\s+0\s*\.\.[.<]\s*\d[\d_]*(\s+where\s[^{]*)?\s*\{\s*(?:(?:if\b[^\n{}]*\{[^{}]*\}|spin\(\))\s*)?(try\s+)?await\s+Task\.yield\(\)'
+    excluded_match_kinds: [comment, comment.mark, comment.url, doccomment, doccomment.field, string]
+    message: A fixed number of scheduler yields races the full suite. Await the state with waitForObserved(within:).
+    severity: error
+  test_window_order_front:
+    included: '(^|/)Tests/'
+    excluded: '(^|/)Tests/VikyVoiceTests/TestWindow\.swift$'
+    name: Test window order front
+    regex: '\b(orderFront|orderFrontRegardless|makeKeyAndOrderFront)\('
+    excluded_match_kinds: [comment, comment.mark, comment.url, doccomment, doccomment.field, string]
+    message: Show a test window with orderFrontImperceptibly() so it stays invisible on the user's desktop.
+    severity: error
+  no_raw_colors:
+    included: '(^|/)Sources/VikyVoice/'
+    excluded: '(^|/)Sources/VikyVoice/(UI/Theme/|UI/Kit/|Support/WidgetTheme\.swift|Support/WidgetAnimation\.swift|Support/WidgetShaders\.swift|Support/WidgetInkShaders\.swift)'
+    name: No raw color constructors
+    regex: '\b(?:Color|NSColor|CGColor)\s*\('
+    excluded_match_kinds: [comment, comment.mark, comment.url, doccomment, doccomment.field, string]
+    message: Use ThemePalette ink or fill roles instead of raw color constructors outside UI/Theme, UI/Kit and widget theme files.
+    severity: error
+  no_system_fonts:
+    included: '(^|/)Sources/VikyVoice/'
+    excluded: '(^|/)Sources/VikyVoice/(UI/Theme/|UI/Kit/|Support/WidgetTheme\.swift|Support/WidgetAnimation\.swift|Support/WidgetShaders\.swift|Support/WidgetInkShaders\.swift)'
+    name: No system fonts
+    regex: '\.system\s*\('
+    excluded_match_kinds: [comment, comment.mark, comment.url, doccomment, doccomment.field, string]
+    message: Use .textRole(...) or .iconRole(...) from ThemeType instead of .system(...) fonts outside UI/Theme, UI/Kit and widget theme files.
+    severity: error
+  no_numeric_corner_radius:
+    included: '(^|/)Sources/VikyVoice/'
+    excluded: '(^|/)Sources/VikyVoice/(UI/Theme/|UI/Kit/|Support/WidgetTheme\.swift|Support/WidgetAnimation\.swift|Support/WidgetShaders\.swift|Support/WidgetInkShaders\.swift)'
+    name: No numeric corner radii
+    regex: '\bcornerRadius\s*:\s*[0-9]'
+    excluded_match_kinds: [comment, comment.mark, comment.url, doccomment, doccomment.field, string]
+    message: Use ThemeMetrics radius tokens instead of numeric cornerRadius literals outside UI/Theme, UI/Kit and widget theme files.
+    severity: error

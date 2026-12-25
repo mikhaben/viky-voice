@@ -1,0 +1,9 @@
+---
+import { AGENTS } from "../product";
+import Logo from "./Logo.astro";
+---
+
+<a class="plugs" href="#agents">
+  <span>{AGENTS.slice(0, 5).map(({ logo }) => <Logo name={logo} />)}</span>
+  Plugs into any agent over MCP
+</a>

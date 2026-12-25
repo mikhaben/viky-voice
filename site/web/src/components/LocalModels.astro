@@ -1,0 +1,16 @@
+---
+import { LOCAL_MODELS } from "../product";
+import Icon from "./Icon.astro";
+import Logo from "./Logo.astro";
+---
+
+<ul class="models">
+  {
+    LOCAL_MODELS.map(({ name, logo }) => (
+      <li>
+        {logo ? <Logo name={logo} /> : <Icon name="volume-2" />}
+        <b>{name}</b>
+      </li>
+    ))
+  }
+</ul>

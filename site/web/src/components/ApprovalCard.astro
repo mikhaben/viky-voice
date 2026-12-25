@@ -1,0 +1,14 @@
+---
+import Logo from "./Logo.astro";
+---
+
+<div class="ask">
+  <p>A client identifying itself as</p>
+  <strong><i class="who"><Logo name="claudecode-color" /></i><b>Claude Code</b></strong>
+  <p>Wants to route your dictation to itself for 10 minutes.</p>
+  <div class="answer" aria-live="polite">
+    <button type="button" data-answer="Rejected. Your words stay with you.">Reject</button>
+    <button type="button" class="yes" data-answer="Approved. Now you talk straight to it.">Approve</button>
+    <span hidden></span>
+  </div>
+</div>

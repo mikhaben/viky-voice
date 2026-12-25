@@ -1,0 +1,10 @@
+---
+import { MCP_ADDRESS } from "../product";
+import Icon from "./Icon.astro";
+---
+
+<button class="address" type="button" data-copy={MCP_ADDRESS} aria-label="Copy the MCP address">
+  <code>{MCP_ADDRESS}</code>
+  <span class="ready"><Icon name="copy" /></span>
+  <span class="copied"><Icon name="check" /></span>
+</button>

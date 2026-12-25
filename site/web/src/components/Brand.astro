@@ -1,0 +1,13 @@
+---
+import { Image } from "astro:assets";
+import appIcon from "../assets/icon.webp";
+interface Props {
+  href?: string;
+}
+const { href = import.meta.env.BASE_URL } = Astro.props;
+---
+
+<a class="brand" href={href}>
+  <Image class="app-icon" src={appIcon} width={40} height={40} densities={[1, 2, 3]} alt="" loading="eager" />
+  <span>Viky Voice</span>
+</a>

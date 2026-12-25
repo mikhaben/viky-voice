@@ -1,0 +1,30 @@
+@font-face {
+  font-family: "Gabarito";
+  font-weight: 400 900;
+  src: url("../../assets/fonts/gabarito-latin.woff2") format("woff2");
+  font-display: swap;
+}
+@font-face {
+  font-family: "Onest";
+  font-weight: 400 800;
+  src: url("../../assets/fonts/onest-latin.woff2") format("woff2");
+  font-display: swap;
+}
+:root {
+  --display: "Gabarito", ui-rounded, system-ui, sans-serif;
+  --body: "Onest", -apple-system, system-ui, sans-serif;
+}
+h1,
+h2 {
+  font-family: var(--display);
+  font-weight: 700;
+  color: var(--heading);
+  letter-spacing: -0.035em;
+}
+.brand {
+  font: 650 21px/1 var(--display);
+  letter-spacing: -0.02em;
+}
+.brand .app-icon {
+  width: 40px;
+}

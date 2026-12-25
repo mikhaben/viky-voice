@@ -1,0 +1,146 @@
+{
+  "lilac": {
+    "light": {
+      "idle": {
+        "deep": "#665b70",
+        "body": "#9e94a8",
+        "pale": "#ded7e4"
+      },
+      "recording": {
+        "deep": "#46007a",
+        "body": "#7e22ce",
+        "pale": "#c688f8"
+      },
+      "processing": {
+        "deep": "#084f36",
+        "body": "#169464",
+        "pale": "#7edcb2"
+      }
+    },
+    "dark": {
+      "idle": {
+        "deep": "#746b7d",
+        "body": "#aea4b8",
+        "pale": "#ddd6e3"
+      },
+      "recording": {
+        "deep": "#6e20b8",
+        "body": "#c46cff",
+        "pale": "#ebc2ff"
+      },
+      "processing": {
+        "deep": "#147d54",
+        "body": "#42db97",
+        "pale": "#b0f5d4"
+      }
+    }
+  },
+  "herbarium": {
+    "light": {
+      "idle": {
+        "deep": "#54615a",
+        "body": "#88968f",
+        "pale": "#d1dbd5"
+      },
+      "recording": {
+        "deep": "#451272",
+        "body": "#7428b5",
+        "pale": "#be88eb"
+      },
+      "processing": {
+        "deep": "#074d2e",
+        "body": "#128a52",
+        "pale": "#74d4a2"
+      }
+    },
+    "dark": {
+      "idle": {
+        "deep": "#6a786d",
+        "body": "#a6b5a8",
+        "pale": "#d6e0d7"
+      },
+      "recording": {
+        "deep": "#782cb8",
+        "body": "#ce7aff",
+        "pale": "#eec4ff"
+      },
+      "processing": {
+        "deep": "#16824b",
+        "body": "#48e08e",
+        "pale": "#b2f5ce"
+      }
+    }
+  },
+  "carbon": {
+    "light": {
+      "idle": {
+        "deep": "#5a6370",
+        "body": "#8f98a6",
+        "pale": "#d2d8e2"
+      },
+      "recording": {
+        "deep": "#3e1285",
+        "body": "#6e2fd4",
+        "pale": "#ba94fa"
+      },
+      "processing": {
+        "deep": "#064d3b",
+        "body": "#108a6b",
+        "pale": "#74d8bd"
+      }
+    },
+    "dark": {
+      "idle": {
+        "deep": "#667282",
+        "body": "#a0acb8",
+        "pale": "#d4dce4"
+      },
+      "recording": {
+        "deep": "#6432c4",
+        "body": "#ad82ff",
+        "pale": "#dfcfff"
+      },
+      "processing": {
+        "deep": "#108064",
+        "body": "#3adfb2",
+        "pale": "#aef7e2"
+      }
+    }
+  },
+  "quince": {
+    "light": {
+      "idle": {
+        "deep": "#6b5862",
+        "body": "#a18e98",
+        "pale": "#dfd2d8"
+      },
+      "recording": {
+        "deep": "#5e0c61",
+        "body": "#a11fa3",
+        "pale": "#e88ae8"
+      },
+      "processing": {
+        "deep": "#0a4f30",
+        "body": "#168a54",
+        "pale": "#78d6a4"
+      }
+    },
+    "dark": {
+      "idle": {
+        "deep": "#826c73",
+        "body": "#c2abb2",
+        "pale": "#e6d7dc"
+      },
+      "recording": {
+        "deep": "#8c269e",
+        "body": "#e876f0",
+        "pale": "#fbc7ff"
+      },
+      "processing": {
+        "deep": "#148256",
+        "body": "#44df9c",
+        "pale": "#b2f7d6"
+      }
+    }
+  }
+}

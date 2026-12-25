@@ -1,0 +1,18 @@
+---
+interface Props {
+  name: string;
+}
+const logos = import.meta.glob<string>("../assets/brands/*.svg", { query: "?raw", import: "default", eager: true });
+const { name } = Astro.props;
+const source = logos[`../assets/brands/${name}.svg`];
+const viewBox = source?.match(/viewBox="[^"]+"/)?.[0];
+if (!source || !viewBox) throw new Error(`No usable logo named ${name} in src/assets/brands`);
+const copy = crypto.randomUUID().slice(0, 8);
+const markup = source
+  .trim()
+  .replace(/<title>.*?<\/title>/, "")
+  .replace(/<svg[^>]*>/, `<svg class="logo-mark" aria-hidden="true" fill="currentColor" ${viewBox}>`)
+  .replace(/_R_\d+_/g, copy);
+---
+
+<Fragment set:html={markup} />

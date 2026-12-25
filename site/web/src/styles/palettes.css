@@ -1,0 +1,177 @@
+:root,
+[data-style="lilac"]:not([data-mode="dark"]),
+[data-hue="lilac-light"] {
+  --window: #ecd3fb;
+  --card: #fffcf2;
+  --control: #efdef9;
+  --control-hover: #e8cef9;
+  --heading: #510775;
+  --title: #321842;
+  --label: #654f71;
+  --accent: #510775;
+  --fill: #510775;
+  --on-fill: #fffcf2;
+  --fill-hover: #6a168a;
+  --divider: rgb(89 39 117 / 0.145);
+  --rim: rgb(87 33 76 / 0.1);
+  --shadow: rgb(73 26 77 / 0.21);
+  --top: rgb(255 255 255 / 0.6);
+  --focus: #6a3ff0;
+  --stage-ink: #510775;
+  color-scheme: light;
+  --logo: hue-rotate(0deg) saturate(1) brightness(1);
+}
+[data-style="lilac"][data-mode="dark"],
+[data-hue="lilac-dark"] {
+  --window: #44334f;
+  --card: #362d3c;
+  --control: #503e5d;
+  --control-hover: #60476e;
+  --heading: #e6c1fc;
+  --title: #fff6e8;
+  --label: #d9c7df;
+  --accent: #e6c1fc;
+  --fill: #d9a8f3;
+  --on-fill: #31163f;
+  --fill-hover: #e9c4ff;
+  --divider: rgb(255 246 232 / 0.169);
+  --rim: rgb(240 213 255 / 0.14);
+  --shadow: rgb(12 6 17 / 0.63);
+  --top: rgb(240 213 255 / 0.24);
+  --focus: #f8d78e;
+  --stage-ink: #e6c1fc;
+  color-scheme: dark;
+  --logo: hue-rotate(0deg) saturate(0.84) brightness(1.09);
+}
+[data-style="herbarium"]:not([data-mode="dark"]),
+[data-hue="herbarium-light"] {
+  --window: #c4d4b8;
+  --card: #fffdf0;
+  --control: #d8e6d0;
+  --control-hover: #c4dabb;
+  --heading: #164a37;
+  --title: #20382c;
+  --label: #3c5242;
+  --accent: #164a37;
+  --fill: #20543c;
+  --on-fill: #fffbea;
+  --fill-hover: #306848;
+  --divider: rgb(32 56 44 / 0.153);
+  --rim: rgb(32 56 44 / 0.11);
+  --shadow: rgb(32 56 44 / 0.224);
+  --top: rgb(255 255 255 / 0.6);
+  --focus: #095784;
+  --stage-ink: #164a37;
+  color-scheme: light;
+  --logo: hue-rotate(-128deg) saturate(0.55) brightness(1);
+}
+[data-style="herbarium"][data-mode="dark"],
+[data-hue="herbarium-dark"] {
+  --window: #253f34;
+  --card: #24382f;
+  --control: #365444;
+  --control-hover: #426453;
+  --heading: #bfe2ab;
+  --title: #faf3d8;
+  --label: #c7d7bd;
+  --accent: #bfe2ab;
+  --fill: #e6d389;
+  --on-fill: #27301c;
+  --fill-hover: #f8eab1;
+  --divider: rgb(250 243 216 / 0.169);
+  --rim: rgb(255 239 191 / 0.14);
+  --shadow: rgb(12 6 17 / 0.63);
+  --top: rgb(255 239 191 / 0.24);
+  --focus: #87e4c3;
+  --stage-ink: #bfe2ab;
+  color-scheme: dark;
+  --logo: hue-rotate(-131deg) saturate(0.58) brightness(1.2);
+}
+[data-style="carbon"]:not([data-mode="dark"]),
+[data-hue="carbon-light"] {
+  --window: #183b69;
+  --card: #f9fbfe;
+  --control: #cfe0f6;
+  --control-hover: #bcd3f2;
+  --heading: #163e77;
+  --title: #132b46;
+  --label: #405774;
+  --accent: #163e77;
+  --fill: #1e4b85;
+  --on-fill: #fffcf4;
+  --fill-hover: #2e589b;
+  --divider: rgb(19 43 70 / 0.153);
+  --rim: rgb(19 43 70 / 0.11);
+  --shadow: rgb(19 43 70 / 0.224);
+  --top: rgb(255 255 255 / 0.6);
+  --focus: #b33710;
+  --stage-ink: #f2f8ff;
+  color-scheme: light;
+  --logo: hue-rotate(-54deg) saturate(0.93) brightness(1);
+}
+[data-style="carbon"][data-mode="dark"],
+[data-hue="carbon-dark"] {
+  --window: #123c73;
+  --card: #1b2b44;
+  --control: #2b4467;
+  --control-hover: #39557b;
+  --heading: #aed7ff;
+  --title: #f6f7ee;
+  --label: #c5d7e9;
+  --accent: #aed7ff;
+  --fill: #ffb486;
+  --on-fill: #2a1b18;
+  --fill-hover: #ffd7b9;
+  --divider: rgb(246 247 238 / 0.169);
+  --rim: rgb(240 247 255 / 0.14);
+  --shadow: rgb(12 6 17 / 0.63);
+  --top: rgb(240 247 255 / 0.24);
+  --focus: #fde2aa;
+  --stage-ink: #aed7ff;
+  color-scheme: dark;
+  --logo: hue-rotate(-52deg) saturate(1) brightness(1.14);
+}
+[data-style="quince"]:not([data-mode="dark"]),
+[data-hue="quince-light"] {
+  --window: #f9bb45;
+  --card: #fff5d9;
+  --control: #fbc992;
+  --control-hover: #f5b373;
+  --heading: #781633;
+  --title: #411520;
+  --label: #674032;
+  --accent: #781633;
+  --fill: #781633;
+  --on-fill: #fff7dc;
+  --fill-hover: #922749;
+  --divider: rgb(65 21 32 / 0.153);
+  --rim: rgb(65 21 32 / 0.11);
+  --shadow: rgb(65 21 32 / 0.224);
+  --top: rgb(255 255 255 / 0.6);
+  --focus: #284881;
+  --stage-ink: #781633;
+  color-scheme: light;
+  --logo: hue-rotate(70deg) saturate(1.18) brightness(1);
+}
+[data-style="quince"][data-mode="dark"],
+[data-hue="quince-dark"] {
+  --window: #651d31;
+  --card: #481d2b;
+  --control: #692d39;
+  --control-hover: #7a3842;
+  --heading: #ffd496;
+  --title: #fff1d3;
+  --label: #f6cfae;
+  --accent: #ffd496;
+  --fill: #fbc64c;
+  --on-fill: #451520;
+  --fill-hover: #ffe69d;
+  --divider: rgb(255 241 211 / 0.169);
+  --rim: rgb(255 230 172 / 0.14);
+  --shadow: rgb(12 6 17 / 0.63);
+  --top: rgb(255 230 172 / 0.24);
+  --focus: #fff1cb;
+  --stage-ink: #ffd496;
+  color-scheme: dark;
+  --logo: hue-rotate(67deg) saturate(1.12) brightness(1.12);
+}

@@ -1,0 +1,197 @@
+---
+import { Image } from "astro:assets";
+import appIcon from "../../assets/icon.webp";
+import AgentPlugs from "../../components/AgentPlugs.astro";
+import ApprovalCard from "../../components/ApprovalCard.astro";
+import Brand from "../../components/Brand.astro";
+import CloudProviders from "../../components/CloudProviders.astro";
+import DownloadDialog from "../../components/DownloadDialog.astro";
+import LocalModels from "../../components/LocalModels.astro";
+import Logo from "../../components/Logo.astro";
+import LookPicker from "../../components/LookPicker.astro";
+import McpAddress from "../../components/McpAddress.astro";
+import { AGENTS, COFFEE_URL, SOURCE_URL } from "../../product";
+import GetButton from "./GetButton.astro";
+import "./thread.css";
+
+const cleaned = "Tell Nina the mockups are ready. We’ll show them on Thursday at ten.".split(" ");
+const FREEDOMS = [
+  { id: "read", ink: "thread", title: "Read it", text: "Every line of the app is on GitHub." },
+  { id: "change", ink: "second", title: "Change it", text: "Fix a bug, or add the thing you miss." },
+  { id: "share", ink: "third", title: "Share it", text: "Pass on your version under the same license." },
+];
+---
+
+<main>
+  <svg id="thread" aria-hidden="true"></svg>
+  <header>
+    <Brand href="#" />
+    <a class="source-link" href={SOURCE_URL} aria-label="Source code on GitHub" title="Source code on GitHub"><Logo name="github" /></a>
+    <LookPicker />
+  </header>
+
+  <section class="hero">
+    <h1>Your voice, typed.</h1>
+    <div class="flow">
+      <p class="in" id="said" aria-hidden="true"></p>
+      <svg id="voice" aria-hidden="true"></svg>
+      <p class="out"><span id="typed"></span><i class="caret"></i></p>
+    </div>
+    <div class="lead">
+      <p>Viky is a small Mac app. You talk, and clean text appears where your cursor is.</p>
+      <div>
+        <GetButton />
+        <small>Free, with no account</small>
+      </div>
+    </div>
+    <AgentPlugs />
+  </section>
+
+  <section class="hold">
+    <div>
+      <h2>Hold three keys and talk.</h2>
+      <p>
+        Let go when you’re done. It works in every app with a text cursor: mail, chat, documents, code. You can pick
+        other keys, or tap once instead of holding.
+      </p>
+    </div>
+    <div class="keys" role="img" aria-label="Control, Option, Space">
+      <kbd>⌃</kbd><kbd>⌥</kbd><kbd class="space">Space</kbd>
+    </div>
+  </section>
+
+  <section class="mess">
+    <p class="raw">
+      so <s>um</s> tell Nina the mockups are ready and <s>uh</s> we show them Thursday at ten
+    </p>
+    <div class="tangle"></div>
+    <h2 id="clean">{cleaned.map((word) => <><span>{word}</span>{" "}</>)}</h2>
+    <div class="underline"></div>
+    <p class="note">
+      Viky drops the ums and adds the commas. Ask for more and it turns the same sentence into an email, a to-do list or
+      Spanish.
+    </p>
+  </section>
+
+  <section class="plug" id="agents">
+    <div class="say">
+      <h2>Plug it into any agent.</h2>
+      <div>
+        <p>
+          Viky has an MCP server built in. Paste one address into your agent and it can listen to you, read your
+          meetings and answer out loud.
+        </p>
+        <McpAddress />
+      </div>
+    </div>
+    <ol class="vine">
+      {
+        AGENTS.map(({ name, logo }) => (
+          <li>
+            <i class="tile">
+              <Logo name={logo} />
+            </i>
+            <span>{name}</span>
+          </li>
+        ))
+      }
+    </ol>
+  </section>
+
+  <section class="agent">
+    <div>
+      <h2>Now it listens. When you say so.</h2>
+      <p>
+        Your words go straight to the agent, without looking for its window. Every group of tools is off until you turn
+        it on, and an agent has to ask before it takes your dictation.
+      </p>
+    </div>
+    <div class="asking"><ApprovalCard /></div>
+  </section>
+
+  <section class="meet" id="meetings">
+    <div class="say">
+      <h2>In a meeting it follows every voice.</h2>
+      <p>
+        Viky records your microphone and your Mac’s sound, so no bot joins the call. Afterwards you get who said what, a
+        summary and the to-dos.
+      </p>
+    </div>
+    <div class="score">
+      <svg id="lanes" aria-hidden="true"></svg>
+      <b class="you">You</b><b class="nina">Nina</b><b class="omar">Omar</b>
+      <div id="bursts"></div>
+    </div>
+    <div class="after">
+      <p id="quote"></p>
+      <div class="notes" id="notes">
+        <h3>When the call ends</h3>
+        <ul>
+          <li><b>Decided</b>Launch on the 9th</li>
+          <li><b class="omar">Omar</b>Sends the final screenshots by Wednesday</li>
+          <li><b class="nina">Nina</b>Tells support</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="mac" id="privacy">
+    <div class="screen">
+      <h2>What you say stays in here.</h2>
+      <p>The speech model runs on your Mac. It needs no internet and sends no statistics to anyone.</p>
+      <LocalModels />
+    </div>
+    <div class="cloud">
+      <h3>Or go outside the line.</h3>
+      <p>
+        Add your own key and use any of these. You can mix: speech from one, rewriting from another, a voice from a
+        third.
+      </p>
+      <CloudProviders />
+    </div>
+  </section>
+
+  <section class="open">
+    <div class="say" id="open">
+      <h2>It’s free.<br />So is the code.</h2>
+      <div>
+        <p>
+          The app has no account and collects nothing about you. The code is public under the <span>GPL-3.0</span> license, so
+          you can check.
+        </p>
+        <p class="links">
+          <a class="source" href={SOURCE_URL}>See the source on GitHub</a>
+          <a href={COFFEE_URL}>Buy me a coffee</a>
+        </p>
+      </div>
+    </div>
+    <ol class="fork">
+      {
+        FREEDOMS.map(({ id, ink, title, text }) => (
+          <li class={id} data-ink={ink}>
+            <i class="stitch" />
+            <div>
+              <h3>{title}</h3>
+              <p>{text}</p>
+            </div>
+          </li>
+        ))
+      }
+    </ol>
+  </section>
+
+  <section class="finish">
+    <div class="knot">
+      <Image class="app-icon" id="mark" src={appIcon} width={440} height={440} densities={[1, 1.63]} alt="" />
+    </div>
+    <div class="offer">
+      <h2>Now say something.</h2>
+      <GetButton />
+      <small>For Macs with Apple silicon and macOS 15 or later</small>
+    </div>
+  </section>
+</main>
+<DownloadDialog />
+<script>
+  import "./main";
+</script>
