@@ -12,6 +12,7 @@ the source.
   The browser remembers the choice.
 - `download` starts the DMG download and shows the first steps. A phone, tablet or other computer gets
   **Send to my Mac**, which shares or copies the page address.
+- `support` is the yellow button beside each download button. It opens Buy Me a Coffee.
 
 ## How a user gets there
 

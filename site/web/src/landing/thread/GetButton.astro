@@ -1,9 +1,50 @@
 ---
-import { DOWNLOAD_URL } from "../../product";
+import Icon from "../../components/Icon.astro";
+import { COFFEE_URL, DOWNLOAD_URL } from "../../product";
 ---
 
-<a class="btn get" href={DOWNLOAD_URL} data-download>
-  <canvas data-orb="recording" aria-hidden="true"></canvas>
-  <span class="waiting" data-label>Download for Mac</span>
-  <span class="working">Downloading…</span>
-</a>
+<div class="actions">
+  <a class="btn get" href={DOWNLOAD_URL} data-download>
+    <canvas data-orb="recording" aria-hidden="true"></canvas>
+    <span class="waiting" data-label>Download for Mac</span>
+    <span class="working">Downloading…</span>
+  </a>
+  <a class="btn support" href={COFFEE_URL} aria-label="Support Viky on Buy Me a Coffee"><Icon name="coffee" />Support</a>
+</div>
+
+<style>
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .support {
+    min-height: 70px;
+    border-radius: 999px;
+    background: #ffdd00;
+    color: #2b1a00;
+    font-size: 20px;
+    box-shadow: none;
+  }
+  @media (hover: hover) {
+    .support:hover {
+      filter: none;
+      background: #ffe640;
+    }
+  }
+  @media (min-width: 861px) and (max-width: 1200px) {
+    :global(.offer) .actions {
+      flex-direction: column;
+      width: max-content;
+    }
+  }
+  @media (max-width: 480px) {
+    .actions {
+      width: 100%;
+    }
+    .support {
+      width: 100%;
+      min-height: 60px;
+    }
+  }
+</style>
