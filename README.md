@@ -13,10 +13,7 @@ cursor is. It is free, needs no account and can run entirely on your Mac.
 [Download](https://github.com/mikhaben/viky-voice-releases/releases/download/updates/Viky-voice.dmg) ·
 [Report a problem](https://github.com/mikhaben/viky-voice/issues)
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/images/general-dark.webp">
-  <img src="docs/images/general-light.webp" width="976" alt="Viky Voice settings open on the General page">
-</picture>
+<img src="docs/images/general.webp" width="976" alt="Viky Voice settings open on the General page">
 
 ## Install
 
