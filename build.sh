@@ -30,7 +30,7 @@ SIGN_IDENTITY="${SIGN_IDENTITY:--}"
 CONFIG="${CONFIG:-release}"
 
 # Override for QA to point a build at a localhost feed.
-SPARKLE_FEED_URL="${SPARKLE_FEED_URL:-https://mikhaben.github.io/viky-voice-releases/appcast.xml}"
+SPARKLE_FEED_URL="${SPARKLE_FEED_URL:-https://mikhaben.github.io/viky-voice/appcast.xml}"
 SPARKLE_PUBLIC_ED_KEY="2ItfnglGqCK4r1VTHi5v3q73qFDi9siCUgwNuU8VtHg="   # EdDSA public key (public by definition; private key lives in the login Keychain)
 
 BRIDGE_SCRIPT="../viky-engine/scripts/build-rust-bridge.sh"

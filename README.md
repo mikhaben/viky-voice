@@ -2,7 +2,7 @@
 
 # Viky Voice
 
-[![Download](https://img.shields.io/badge/macOS-Download-8A7BD8?logo=apple&logoColor=white)](https://github.com/mikhaben/viky-voice-releases/releases/download/updates/Viky-voice.dmg)
+[![Download](https://img.shields.io/badge/macOS-Download-8A7BD8?logo=apple&logoColor=white)](https://github.com/mikhaben/viky-voice/releases/latest/download/Viky-voice.dmg)
 [![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue.svg)](LICENSE)
 [![Buy Me a Coffee](https://img.shields.io/badge/Buy%20Me%20a%20Coffee-Donate-FFDD00?logo=buymeacoffee&logoColor=black)](https://buymeacoffee.com/justluther)
 
@@ -10,7 +10,7 @@ A small Mac app that types what you say. Press a shortcut, talk, and clean text 
 cursor is. It is free, needs no account and can run entirely on your Mac.
 
 [Website](https://mikhaben.github.io/viky-voice/) ·
-[Download](https://github.com/mikhaben/viky-voice-releases/releases/download/updates/Viky-voice.dmg) ·
+[Download](https://github.com/mikhaben/viky-voice/releases/latest/download/Viky-voice.dmg) ·
 [Report a problem](https://github.com/mikhaben/viky-voice/issues)
 
 <img src="docs/images/general.webp" width="976" alt="Viky Voice settings open on the General page">

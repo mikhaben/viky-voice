@@ -1,4 +1,4 @@
-export const DOWNLOAD_URL = "https://github.com/mikhaben/viky-voice-releases/releases/download/updates/Viky-voice.dmg";
+export const DOWNLOAD_URL = "https://github.com/mikhaben/viky-voice/releases/latest/download/Viky-voice.dmg";
 export const SOURCE_URL = "https://github.com/mikhaben/viky-voice";
 export const COFFEE_URL = "https://buymeacoffee.com/justluther";
 export const MCP_ADDRESS = "http://127.0.0.1:52737/mcp";

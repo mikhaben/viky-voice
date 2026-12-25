@@ -16,7 +16,7 @@ struct AboutView: MainWindowPage {
     @Bindable private var updates: UpdateChecker
     @State private var feedHolder = PageDataFeedHolder<PageLive>()
 
-    private static let releaseNotesURL = URL(string: "https://github.com/mikhaben/viky-voice-releases/releases")
+    private static let releaseNotesURL = URL(string: "https://github.com/mikhaben/viky-voice/releases")
     private static let coffeeURL = URL(string: "https://buymeacoffee.com/justluther")
 
     init(updates: UpdateChecker = .shared) {

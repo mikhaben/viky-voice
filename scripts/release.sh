@@ -4,8 +4,8 @@ set -euo pipefail
 
 GENERATE_APPCAST=".build/artifacts/sparkle/Sparkle/bin/generate_appcast"
 GENERATE_KEYS=".build/artifacts/sparkle/Sparkle/bin/generate_keys"
-RELEASES_REPO="mikhaben/viky-voice-releases"
-PRODUCTION_FEED_URL="https://mikhaben.github.io/viky-voice-releases/appcast.xml"
+REPO="mikhaben/viky-voice"
+PRODUCTION_FEED_URL="https://mikhaben.github.io/viky-voice/appcast.xml"
 FEED_LIVE_TIMEOUT_SECONDS=900
 
 # Reads an appcast XML document from stdin and prints the highest <sparkle:version>, or 0 if
@@ -19,25 +19,11 @@ max_sparkle_version() {
   printf '%s' "${max:-0}"
 }
 
-publish_feed() {
-  local published local_sha
-  local_sha="$(git hash-object site/appcast.xml)"
-  published="$(gh api "repos/$RELEASES_REPO/contents/appcast.xml" --jq .sha)"
-  if [ "$published" = "$local_sha" ]; then
-    echo "    feed is already in $RELEASES_REPO"
-    return 0
-  fi
-  base64 -i site/appcast.xml |
-    jq -Rs --arg sha "$published" \
-      '{message: "chore: publish the update feed", sha: $sha, content: gsub("\n"; "")}' |
-    gh api -X PUT "repos/$RELEASES_REPO/contents/appcast.xml" --input - --silent
-}
-
 wait_for_live_feed() {
   local deadline=$((SECONDS + FEED_LIVE_TIMEOUT_SECONDS))
   until curl -fsS "$PRODUCTION_FEED_URL" 2>/dev/null | cmp -s - site/appcast.xml; do
     if [ "$SECONDS" -ge "$deadline" ]; then
-      echo "error: $PRODUCTION_FEED_URL still serves an older feed after ${FEED_LIVE_TIMEOUT_SECONDS}s. The feed is in $RELEASES_REPO; check its Pages deployment, then rerun make release" >&2
+      echo "error: $PRODUCTION_FEED_URL still serves an older feed after ${FEED_LIVE_TIMEOUT_SECONDS}s. Check the Pages deployment of $REPO, then rerun make release" >&2
       return 1
     fi
     sleep 10
@@ -69,14 +55,15 @@ preflight() {
     fail "gh is not authenticated — run: gh auth login"
   fi
 
-  if repo_json="$(gh repo view "$RELEASES_REPO" --json visibility,defaultBranchRef 2>/dev/null)"; then
-    visibility="$(printf '%s' "$repo_json" | jq -r '.visibility')"
-    default_branch="$(printf '%s' "$repo_json" | jq -r '.defaultBranchRef.name // empty')"
-    if [ "$visibility" != "PUBLIC" ] || [ -z "$default_branch" ]; then
-      fail "$RELEASES_REPO exists but isn't a public repo with a commit — recreate it: gh repo create $RELEASES_REPO --public --add-readme"
-    fi
-  else
-    fail "$RELEASES_REPO not found — create it: gh repo create $RELEASES_REPO --public --add-readme"
+  if ! git fetch -q origin main; then
+    fail "git fetch origin main failed — check network connectivity"
+  elif [ "$(git rev-parse HEAD)" != "$(git rev-parse FETCH_HEAD)" ]; then
+    fail "HEAD is not the tip of main on GitHub — the release tag must point at public source, so push first: git push origin main"
+  fi
+
+  tagged="$(git ls-remote origin "refs/tags/v${VERSION}" | cut -f1)"
+  if [ -n "$tagged" ] && [ "$tagged" != "$(git rev-parse HEAD)" ]; then
+    fail "v${VERSION} is already tagged on another commit ($tagged) — raise VERSION"
   fi
 
   if [ ! -f .env ]; then
@@ -122,7 +109,7 @@ preflight() {
       fi
     fi
   else
-    fail "curl -fsS $PRODUCTION_FEED_URL failed — check network connectivity and that GitHub Pages is on for $RELEASES_REPO"
+    fail "curl -fsS $PRODUCTION_FEED_URL failed — check network connectivity and that GitHub Pages is on for $REPO"
   fi
 
   if [ "${#FAILURES[@]}" -gt 0 ]; then
@@ -145,6 +132,9 @@ main() {
   # must never inherit it even from a shell that skipped preflight.
   unset SPARKLE_FEED_URL
 
+  echo "==> build site"
+  make site
+
   echo "==> build dmg"
   make dmg
   cp "build/Viky-voice-${VERSION}.dmg" releases/
@@ -157,11 +147,11 @@ main() {
 
   echo "==> generate appcast"
   "$GENERATE_APPCAST" releases/ -o site/appcast.xml \
-    --download-url-prefix "https://github.com/${RELEASES_REPO}/releases/download/updates/" \
+    --download-url-prefix "https://github.com/${REPO}/releases/download/v${VERSION}/" \
     --embed-release-notes \
-    --maximum-versions 5 \
+    --maximum-versions 1 \
     --maximum-deltas 2 \
-    --full-release-notes-url "https://github.com/${RELEASES_REPO}/releases"
+    --full-release-notes-url "https://github.com/${REPO}/releases"
   xmllint --noout site/appcast.xml
   # Fail closed if any enclosure is unsigned: clients bake SUPublicEDKey in and silently reject
   # unsigned updates, so an unsigned feed would publish as a no-op "success". A denied Keychain
@@ -173,39 +163,28 @@ main() {
     exit 1
   fi
 
-  echo "==> upload rolling updates release"
-  if ! gh release view updates --repo "$RELEASES_REPO" >/dev/null 2>&1; then
-    gh release create updates --repo "$RELEASES_REPO" \
-      --title "Viky Voice updates" \
-      --notes "Update-feed assets consumed by the in-app updater. Install the latest version from the release tagged with its version number."
-  fi
-  gh release upload updates --repo "$RELEASES_REPO" --clobber "releases/Viky-voice-${VERSION}.dmg"
+  echo "==> upload release"
   cp "build/Viky-voice-${VERSION}.dmg" build/Viky-voice.dmg
-  gh release upload updates --repo "$RELEASES_REPO" --clobber build/Viky-voice.dmg
   shopt -s nullglob
-  deltas=(releases/*.delta)
+  assets=("releases/Viky-voice-${VERSION}.dmg" build/Viky-voice.dmg releases/*.delta)
   shopt -u nullglob
-  if [ "${#deltas[@]}" -gt 0 ]; then
-    gh release upload updates --repo "$RELEASES_REPO" --clobber "${deltas[@]}"
-  fi
-
-  echo "==> upload human-facing release"
-  if gh release view "v${VERSION}" --repo "$RELEASES_REPO" >/dev/null 2>&1; then
-    gh release upload "v${VERSION}" --repo "$RELEASES_REPO" --clobber "releases/Viky-voice-${VERSION}.dmg"
+  if gh release view "v${VERSION}" --repo "$REPO" >/dev/null 2>&1; then
+    gh release upload "v${VERSION}" --repo "$REPO" --clobber "${assets[@]}"
   else
-    gh release create "v${VERSION}" --repo "$RELEASES_REPO" \
+    gh release create "v${VERSION}" --repo "$REPO" \
+      --target "$(git rev-parse HEAD)" \
       --title "Viky Voice ${VERSION}" \
       --notes-file "releases/Viky-voice-${VERSION}.html" \
-      "releases/Viky-voice-${VERSION}.dmg"
+      "${assets[@]}"
   fi
 
-  echo "==> publish the feed"
-  publish_feed
+  echo "==> publish the site and the feed"
+  ./scripts/publish-site.sh
   wait_for_live_feed
 
-  echo "==> commit appcast + tag"
+  echo "==> commit appcast"
   git diff --quiet -- site/appcast.xml || { git add site/appcast.xml && git commit -m "release: v${VERSION}"; }
-  git rev-parse -q --verify "refs/tags/v${VERSION}" >/dev/null || git tag "v${VERSION}"
+  git push origin HEAD:main
 
   echo "==> done: v${VERSION}"
 }

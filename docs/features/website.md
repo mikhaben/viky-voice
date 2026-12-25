@@ -41,8 +41,8 @@ The site sets no cookies and counts no visits.
 
 ## Publishing
 
-`make site-publish` builds the site and pushes `site/web/dist` to the `gh-pages` branch. Run it only when
-asked.
+`make site-publish` builds the site and pushes `site/web/dist` with the update feed to the `gh-pages`
+branch. Run it only when asked.
 
 ## How to prove it
 

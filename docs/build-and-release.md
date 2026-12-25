@@ -16,20 +16,19 @@
 - [site/web](../site/web) is the public [website](features/website.md) at
   `https://mikhaben.github.io/viky-voice/`. `make site` builds it with Node 22.23 or newer and pnpm.
   `make site-publish` builds it and pushes the result to the `gh-pages` branch, which GitHub Pages
-  serves. It stops when the download link on the page does not work.
+  serves. It stops when a download on the page or in the update feed does not work.
 - [scripts/release.sh](../scripts/release.sh) drives release preflight, DMG, appcast, GitHub asset
   upload and the feed. Before `make release`, commit the `VERSION` bump and write the release notes
   to `releases/Viky-voice-<version>.html` in the ignored release archive.
-  DMGs and deltas are release assets of the public
-  [viky-voice-releases](https://github.com/mikhaben/viky-voice-releases) repository. The feed is
-  `appcast.xml` on its `main` branch, served by GitHub Pages at the `SUFeedURL` in build.sh. Pages
-  can serve the previous feed for up to 10 minutes, so the script waits up to 15 for the new one.
+  Push first: the script builds the tip of `main` and tags that commit `v<version>`. DMGs and deltas are
+  assets of that GitHub release. The website downloads `Viky-voice.dmg` from the latest one. The feed is
+  [site/appcast.xml](../site/appcast.xml), which lists only the newest version. `publish-site.sh` puts it
+  beside the website, at the `SUFeedURL` in build.sh. Pages can serve the previous feed for up to 10
+  minutes, so the script waits up to 15 for the new one.
   Sparkle compares `CFBundleVersion`, which [build-number.sh](../scripts/build-number.sh) derives from
   the commit count. Its fixed offset keeps new builds above the ones made before the public history
-  started, so never lower it. The untracked releases archive is
-  recoverable from the rolling GitHub `updates` release. That release also holds the newest DMG as
-  `Viky-voice.dmg`, which is the address the website downloads. Appcast generation rewrites all enclosure
-  URLs to that common asset prefix.
+  started, so never lower it. The untracked `releases` archive is
+  recoverable from the GitHub releases.
 - The private half of `SPARKLE_PUBLIC_ED_KEY` in build.sh lives in the maintainer's login Keychain and
   must be backed up outside this Mac: without it, installed apps reject every later update.
   `generate_keys -x <file>` exports it and `generate_keys -f <file>` imports it. Preflight stops when

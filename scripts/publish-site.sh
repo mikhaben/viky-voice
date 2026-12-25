@@ -8,11 +8,15 @@ cd "$(dirname "$0")/.."
 
 [ -f "$SITE/index.html" ] || { echo "error: $SITE/index.html is missing. Run make site first" >&2; exit 1; }
 
-download="$(grep -o 'https://github.com/[^"]*\.dmg' "$SITE/index.html" | head -1 || true)"
-if [ -z "$download" ] || ! curl -fsSIL -o /dev/null "$download"; then
-  echo "error: the site's download link does not work yet: ${download:-no link found}. Run make release first" >&2
-  exit 1
-fi
+cp site/appcast.xml "$SITE/"
+downloads="$(grep -Eho 'https://github.com/[^"]*\.(dmg|delta)' "$SITE/index.html" "$SITE/appcast.xml" | sort -u || true)"
+[ -n "$downloads" ] || { echo "error: $SITE/index.html has no download link" >&2; exit 1; }
+while IFS= read -r download; do
+  if ! curl -fsSIL -o /dev/null "$download"; then
+    echo "error: a download in the site or the update feed does not work yet: $download. Run make release first" >&2
+    exit 1
+  fi
+done <<<"$downloads"
 
 parent=()
 if git ls-remote --exit-code --heads origin "$BRANCH" >/dev/null; then
