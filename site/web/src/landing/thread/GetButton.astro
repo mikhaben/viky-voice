@@ -1,5 +1,4 @@
 ---
-import Icon from "../../components/Icon.astro";
 import { COFFEE_URL, DOWNLOAD_URL } from "../../product";
 ---
 
@@ -9,7 +8,10 @@ import { COFFEE_URL, DOWNLOAD_URL } from "../../product";
     <span class="waiting" data-label>Download for Mac</span>
     <span class="working">Downloading…</span>
   </a>
-  <a class="btn support" href={COFFEE_URL} aria-label="Support Viky on Buy Me a Coffee"><Icon name="coffee" />Support</a>
+  <a class="btn get support" href={COFFEE_URL} aria-label="Support Viky on Buy Me a Coffee">
+    <canvas data-orb="idle" aria-hidden="true"></canvas>
+    Support
+  </a>
 </div>
 
 <style>
@@ -18,33 +20,38 @@ import { COFFEE_URL, DOWNLOAD_URL } from "../../product";
     flex-wrap: wrap;
     gap: 12px;
   }
-  .support {
-    min-height: 70px;
-    border-radius: 999px;
-    background: #ffdd00;
-    color: #2b1a00;
-    font-size: 20px;
-    box-shadow: none;
+  .btn.get.support {
+    --edge: #f0b400;
+    min-width: 0;
+    background: color-mix(in srgb, #ffd21f 30%, #fff);
+  }
+  :global([data-mode="dark"]) .btn.get.support {
+    --edge: #ffcf3f;
+    color: #ffe9a3;
+    background: color-mix(in srgb, #ffcf3f 14%, var(--control));
   }
   @media (hover: hover) {
-    .support:hover {
-      filter: none;
-      background: #ffe640;
+    .btn.get.support:hover {
+      background: color-mix(in srgb, #ffd21f 48%, #fff);
+    }
+    :global([data-mode="dark"]) .btn.get.support:hover {
+      background: color-mix(in srgb, #ffcf3f 26%, var(--control));
     }
   }
-  @media (min-width: 861px) and (max-width: 1200px) {
+  @media (min-width: 861px) and (max-width: 1240px) {
     :global(.offer) .actions {
       flex-direction: column;
       width: max-content;
     }
   }
+  @media (min-width: 481px) and (max-width: 580px) {
+    .actions {
+      flex-direction: column;
+    }
+  }
   @media (max-width: 480px) {
     .actions {
       width: 100%;
-    }
-    .support {
-      width: 100%;
-      min-height: 60px;
     }
   }
 </style>

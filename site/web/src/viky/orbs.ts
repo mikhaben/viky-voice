@@ -5,20 +5,22 @@ import screenSource from "./shaders/screen.vert?raw";
 
 interface Orb {
   canvas: HTMLCanvasElement;
-  context: CanvasRenderingContext2D;
+  paint: Painter;
   pace: Pace;
   fluid: Fluid;
   pose: Pose;
+  ink: InkSet;
   clock: number;
   visible: boolean;
   stale: boolean;
 }
 
+type Painter = (pace: Pace, fluid: Fluid) => void;
+
 const STILL_LEVEL = 0.45;
 
-function createPainter() {
-  const atlas = document.createElement("canvas");
-  const gl = atlas.getContext("webgl2", { alpha: true, antialias: false, depth: false, powerPreference: "low-power" });
+function createPainter(canvas: HTMLCanvasElement): Painter | null {
+  const gl = canvas.getContext("webgl2", { alpha: true, antialias: false, depth: false, powerPreference: "low-power" });
   if (!gl) return null;
   const program = gl.createProgram();
   for (const [type, source] of [
@@ -47,11 +49,10 @@ function createPainter() {
     bands: at("bands"),
   };
   gl.useProgram(program);
-  return ({ canvas, context, pace, fluid }: Orb) => {
+  return (pace, fluid) => {
     const size = Math.round(canvas.clientHeight * Math.min(devicePixelRatio, 2));
     if (!size) return;
     if (canvas.width !== size) canvas.width = canvas.height = size;
-    if (atlas.width < size) atlas.width = atlas.height = size;
     gl.viewport(0, 0, size, size);
     gl.clear(gl.COLOR_BUFFER_BIT);
     gl.uniform2f(uniforms.extent, size, size);
@@ -62,18 +63,16 @@ function createPainter() {
     gl.uniform1f(uniforms.energy, fluid.energy);
     gl.uniform4fv(uniforms.bands, fluid.surface);
     gl.drawArrays(gl.TRIANGLES, 0, 3);
-    context.globalCompositeOperation = "copy";
-    context.drawImage(atlas, 0, atlas.height - size, size, size, 0, 0, size, size);
   };
 }
 
-export function startOrbs(inks: () => InkSet) {
+export function startOrbs(inks: (canvas: HTMLCanvasElement) => InkSet) {
   const still = reducedMotion();
   const orbs = new Map<HTMLCanvasElement, Orb>();
-  const paint = createPainter();
-  let ink = inks();
+  const canvases = [...document.querySelectorAll<HTMLCanvasElement>("canvas[data-orb]")];
+  const painters = canvases.map(createPainter);
 
-  if (!paint) document.documentElement.classList.add("no-gl");
+  if (painters.includes(null)) document.documentElement.classList.add("no-gl");
   else {
     const seen = new IntersectionObserver(
       (entries) => {
@@ -84,14 +83,15 @@ export function startOrbs(inks: () => InkSet) {
       },
       { rootMargin: "80px" },
     );
-    for (const canvas of document.querySelectorAll<HTMLCanvasElement>("canvas[data-orb]")) {
-      const context = canvas.getContext("2d");
-      if (!context) continue;
+    for (const [index, canvas] of canvases.entries()) {
+      const paint = painters[index];
+      if (!paint) continue;
       const pose: Pose = canvas.dataset["orb"] === "recording" ? "recording" : "idle";
       orbs.set(canvas, {
         canvas,
-        context,
+        paint,
         pose,
+        ink: inks(canvas),
         pace: new Pace(still),
         fluid: new Fluid(still),
         clock: Math.random() * 5,
@@ -109,9 +109,9 @@ export function startOrbs(inks: () => InkSet) {
         orb.clock += elapsed;
         orb.stale = false;
         orb.fluid.advance(
-          orb.pace.frame(elapsed, orb.pose, still ? STILL_LEVEL : speechLevel(orb.clock), ink[orb.pose]),
+          orb.pace.frame(elapsed, orb.pose, still ? STILL_LEVEL : speechLevel(orb.clock), orb.ink[orb.pose]),
         );
-        paint(orb);
+        orb.paint(orb.pace, orb.fluid);
       }
       requestAnimationFrame(frame);
     };
@@ -124,8 +124,7 @@ export function startOrbs(inks: () => InkSet) {
       if (orb && orb.pose !== pose) Object.assign(orb, { pose, stale: true });
     },
     recolor() {
-      ink = inks();
-      for (const orb of orbs.values()) orb.stale = true;
+      for (const orb of orbs.values()) Object.assign(orb, { ink: inks(orb.canvas), stale: true });
     },
   };
 }
